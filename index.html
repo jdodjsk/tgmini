@@ -16,6 +16,16 @@ button{padding:10px 18px;font-size:15px;border:0;border-radius:8px;background:#2
 #side{width:320px;border-right:1px solid #e5e5e5;display:flex;flex-direction:column}
 #side-head{padding:12px;border-bottom:1px solid #e5e5e5;display:flex;justify-content:space-between;align-items:center}
 #logout{background:none;color:#888;padding:4px;font-size:13px}
+#batch-acct{background:none;color:#888;padding:4px;font-size:13px}
+#acct-panel{display:none;border-bottom:1px solid #e5e5e5;padding:8px 12px}
+#acct-panel-head{display:flex;align-items:center;gap:8px;font-size:13px;color:#555}
+#acct-panel-head .sp{flex:1}
+#batch-remove{background:#e53935;padding:6px 12px;font-size:13px}
+#batch-remove:disabled{background:#ccc}
+#batch-close{background:none;color:#888;padding:6px;font-size:13px}
+.acct-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f0f0f0;font-size:14px;cursor:pointer}
+.acct-row input{width:16px;height:16px}
+.acct-row .cur{color:#aaa;font-size:12px}
 #list{overflow-y:auto;flex:1}
 .item{padding:10px 12px;border-bottom:1px solid #f0f0f0;cursor:pointer}
 .item:hover,.item.active{background:#f0f7fd}
@@ -51,7 +61,9 @@ button{padding:10px 18px;font-size:15px;border:0;border-radius:8px;background:#2
 <div style="color:#999;font-size:12px;max-width:300px;text-align:center;line-height:1.6">登录信息只保存在你自己的浏览器本地，不上传服务器。导入协议号：可多选账号包 zip / .session 文件，一个 zip 里多个账号会全部导入，无需验证码。</div>
 <div id="status"></div><button id="login-cancel" style="display:none;background:none;color:#888">取消，返回</button></div>
 <div id="app">
- <div id="side"><div id="side-head"><select id="acct" style="max-width:150px;font-size:14px;border:0;background:none"></select><span><button id="add-acct" style="background:none;color:#2aabee;padding:4px;font-size:13px">+账号</button><button id="logout">移除</button></span></div><div id="list"></div></div>
+ <div id="side"><div id="side-head"><select id="acct" style="max-width:130px;font-size:14px;border:0;background:none"></select><span><button id="add-acct" style="background:none;color:#2aabee;padding:4px;font-size:13px">+账号</button><button id="batch-acct">批量移除</button><button id="logout">移除</button></span></div>
+ <div id="acct-panel"><div id="acct-panel-head"><label style="cursor:pointer"><input type="checkbox" id="acct-all"> 全选</label><span id="acct-count"></span><span class="sp"></span><button id="batch-remove" disabled>移除所选</button><button id="batch-close">关闭</button></div><div id="acct-list"></div></div>
+ <div id="list"></div></div>
  <div id="chat"><div id="chat-head"><button id="back">←</button><span id="chat-title">选择会话</span></div>
  <div id="msgs"></div>
  <div id="composer"><input id="input" placeholder="发消息…"><button id="send-btn">发送</button></div></div>
