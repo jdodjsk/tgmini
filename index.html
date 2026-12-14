@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://twp-cf.rulermonique06.workers.dev" crossorigin>
+<link rel="dns-prefetch" href="https://twp-cf.rulermonique06.workers.dev">
+<title>TG Mini</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,sans-serif;background:#fff;color:#111;height:100dvh}
+#login{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;height:100%;padding:20px}
+#login h1{font-size:20px;font-weight:600}
+#login input{width:280px;max-width:90vw;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:8px}
+button{padding:10px 18px;font-size:15px;border:0;border-radius:8px;background:#2aabee;color:#fff;cursor:pointer}
+#status{color:#888;font-size:13px}
+#ping{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:999;pointer-events:none;background:rgba(17,17,17,.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#app{display:none;height:100%}
+#side{width:320px;border-right:1px solid #e5e5e5;display:flex;flex-direction:column}
+#side-head{padding:12px;border-bottom:1px solid #e5e5e5;display:flex;justify-content:space-between;align-items:center}
+#logout{background:none;color:#888;padding:4px;font-size:13px}
+#list{overflow-y:auto;flex:1}
+.item{padding:10px 12px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.item:hover,.item.active{background:#f0f7fd}
+.name{font-size:15px;font-weight:500}
+.prev{font-size:13px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.badge{background:#2aabee;color:#fff;border-radius:10px;padding:0 6px;font-size:11px}
+#chat{flex:1;display:flex;flex-direction:column;min-width:0}
+#chat-head{padding:12px;border-bottom:1px solid #e5e5e5;font-weight:600;display:flex;gap:8px;align-items:center}
+#back{display:none;background:none;color:#2aabee;padding:4px;font-size:18px}
+#msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px;background:#fafafa}
+.msg{max-width:75%;padding:8px 11px;border-radius:12px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.msg.in{background:#fff;border:1px solid #eee;align-self:flex-start}
+.msg.out{background:#e3f2fd;align-self:flex-end}
+.who{font-size:12px;color:#2aabee;font-weight:600}
+.time{font-size:11px;color:#aaa;text-align:right;margin-top:2px}
+.sys{text-align:center;color:#aaa;font-size:12px}
+#composer{display:flex;gap:8px;padding:10px;border-top:1px solid #e5e5e5}
+#input{flex:1;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:8px}
+@media(max-width:700px){
+ #side{width:100%}#chat{display:none}
+ body.inchat #side{display:none}body.inchat #chat{display:flex}body.inchat #back{display:block}
+}
+</style></head><body>
+<div id="login"><h1>TG Mini</h1>
+<div id="phone-box" style="display:none;flex-direction:column;gap:12px;align-items:center">
+<div id="login-label"></div>
+<input id="login-input" autocomplete="off"><button id="login-btn">下一步</button></div>
+<button id="phone-start">手机号登录</button>
+<div style="color:#aaa;font-size:13px">— 或 —</div>
+<label style="background:#2aabee;color:#fff;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:15px">导入协议号（zip / .session）<input id="import-file" type="file" accept=".zip,.session" multiple style="display:none"></label>
+<textarea id="import-text" placeholder="或粘贴 session string" rows="3" style="width:280px;max-width:90vw;padding:10px;font-size:13px;border:1px solid #ccc;border-radius:8px"></textarea>
+<button id="import-btn" style="background:#888">用 session string 登录</button>
+<div style="color:#999;font-size:12px;max-width:300px;text-align:center;line-height:1.6">登录信息只保存在你自己的浏览器本地，不上传服务器。导入协议号：可多选账号包 zip / .session 文件，一个 zip 里多个账号会全部导入，无需验证码。</div>
+<div id="status"></div><button id="login-cancel" style="display:none;background:none;color:#888">取消，返回</button></div>
+<div id="app">
+ <div id="side"><div id="side-head"><select id="acct" style="max-width:150px;font-size:14px;border:0;background:none"></select><span><button id="add-acct" style="background:none;color:#2aabee;padding:4px;font-size:13px">+账号</button><button id="logout">移除</button></span></div><div id="list"></div></div>
+ <div id="chat"><div id="chat-head"><button id="back">←</button><span id="chat-title">选择会话</span></div>
+ <div id="msgs"></div>
+ <div id="composer"><input id="input" placeholder="发消息…"><button id="send-btn">发送</button></div></div>
+</div>
+<div id="ping">● 代理测速中…</div>
+<script src="./app.js"></script></body></html>
